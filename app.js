@@ -139,7 +139,7 @@
     box.addEventListener('click', function (e) { if (e.target.tagName !== 'IMG') box.close(); });
   }
 
-  /* forms: demo only, nothing is sent */
+  /* forms: build the enquiry and open WhatsApp (074 124 3475) */
   var toast = $('.toast'), hide;
   $$('form.sheet').forEach(function (f) {
     var steps = $$('.fields', f), dots = $$('.steps i', f), back = $('.back', f), go = $('.send', f), n = 0;
@@ -155,9 +155,21 @@
       var bad = $$('input,select,textarea', steps[n]).filter(function (i) { return !i.checkValidity(); })[0];
       if (bad) return bad.reportValidity();
       if (n < steps.length - 1) { n++; draw(); return; }
+      var lines = [];
+      $$('.fields', f).forEach(function (grp) {
+        $$('label', grp).forEach(function (lb) {
+          var el = $('input,select,textarea', lb), sp = $('span', lb);
+          if (!el || !sp || !el.value || !String(el.value).trim()) return;
+          lines.push(sp.textContent.replace('*', '').trim() + ': ' + String(el.value).trim());
+        });
+      });
+      var msg = 'Hello Kandorva, I would like to enquire (' + (function(t){return /^kandorva$/i.test(t) ? 'website' : t;})(document.title.split(/[|\u2013-]/)[0].trim()) + ').\n\n' + lines.join('\n');
+      var url = 'https://wa.me/94741243475?text=' + encodeURIComponent(msg);
+      toast.textContent = 'Opening WhatsApp with your enquiry. Just press Send there.';
       toast.classList.add('show');
+      if (!window.open(url, '_blank', 'noopener')) window.location.href = url;
       clearTimeout(hide);
-      hide = setTimeout(function () { toast.classList.remove('show'); }, 5000);
+      hide = setTimeout(function () { toast.classList.remove('show'); }, 7000);
     });
     draw();
   });

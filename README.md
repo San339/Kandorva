@@ -12,7 +12,7 @@ Then open http://localhost:8124
 
 ## Before going live
 
-- The enquiry and airport transfer forms are not connected. Nothing is sent.
+- The enquiry and airport transfer forms open WhatsApp (074 124 3475) with the enquiry pre-filled. No email or server is involved.
 - Replace the phone / WhatsApp number and office address with Kandorva's own details.
 - Check that the `info@kandorva.com` mailbox exists.
 - Review the tour, FAQ and article text, and confirm you have the right to use it.

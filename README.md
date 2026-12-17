@@ -1,23 +1,7 @@
-# Kandorva – website
+# Kandorva
 
-A static Sri Lanka travel website. Plain HTML, CSS and JavaScript, no build step needed.
+Static website for Kandorva, private chauffeur tours in Sri Lanka. Plain HTML, CSS and JavaScript, no build step.
 
-## Run locally
-
-```powershell
-python -m http.server 8124 --bind 127.0.0.1
-```
-
-Then open http://localhost:8124
-
-## Before going live
-
-- The enquiry and airport transfer forms open WhatsApp (074 124 3475) with the enquiry pre-filled. No email or server is involved.
-- Replace the phone / WhatsApp number and office address with Kandorva's own details.
-- Check that the `info@kandorva.com` mailbox exists.
-- Review the tour, FAQ and article text, and confirm you have the right to use it.
-
-## Notes
-
-- Photos and videos load from [Pexels](https://www.pexels.com), so an internet connection is needed. Fonts load from Google Fonts and the contact page map from Google Maps.
-- Colours are defined at the top of `style.css`. Video, menu and form behaviour is in `app.js`.
+- `style.css` and `app.js` are shared by every page.
+- Photos are loaded from Pexels (free licence). Fonts come from Google Fonts.
+- The enquiry and transfer forms open WhatsApp (+94 74 124 3475) with the details filled in. No server or email is involved.

@@ -124,8 +124,8 @@ section{position:relative}
 .stops{display:grid;gap:clamp(64px,11vw,150px)}
 .stop{scroll-margin-top:calc(var(--hh) + 20px)}
 .stop figure{margin:0 0 26px;position:relative}
-.stop figure img{width:100%;aspect-ratio:4/4.1;object-fit:cover;border-radius:var(--arch);background:var(--sand-2)}
-.stop.tall figure img{aspect-ratio:3/4}
+.stop figure img{width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:var(--arch);background:var(--sand-2)}
+.stop.tall figure img{aspect-ratio:4/5;max-width:72%}
 .stop figcaption{margin-top:10px;font-size:.88rem;color:var(--muted)}
 .stop h3{font-size:clamp(2.1rem,4.4vw,3.6rem);margin-bottom:.1em}
 .stop .where{color:var(--muted);margin-bottom:20px;font-weight:500}
@@ -153,9 +153,9 @@ section{position:relative}
 .board-sec .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,52px)}
 .board-sec .head p{max-width:34ch;margin:0;color:rgba(248,243,234,.8)}
 .board{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-l)}
-.board a{display:grid;grid-template-columns:minmax(110px,.5fr) minmax(0,3fr) 220px;gap:clamp(16px,3vw,44px);align-items:center;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--line-l);text-decoration:none;transition:background .3s,padding .3s}
+.board a{display:grid;grid-template-columns:minmax(110px,.45fr) minmax(0,2fr) minmax(220px,1fr);gap:clamp(16px,3vw,44px);align-items:center;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--line-l);text-decoration:none;transition:background .3s,padding .3s}
 .board a:hover{background:rgba(248,243,234,.05);padding-inline:clamp(10px,1.6vw,22px)}
-.board .len b{display:block;font:380 clamp(2.4rem,4.4vw,4rem)/1 var(--display);letter-spacing:-.03em;color:var(--gold)}
+.board .len b{display:block;font:380 clamp(3rem,5.4vw,5rem)/.95 var(--display);letter-spacing:-.03em;color:var(--gold)}
 .board .len small{color:rgba(248,243,234,.72);font-size:.92rem}
 .board h3{margin-bottom:6px}
 .board p{margin:0;color:rgba(248,243,234,.78);font-size:1rem;max-width:52ch}

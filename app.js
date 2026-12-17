@@ -14,6 +14,8 @@
     };
     window.addEventListener('scroll', setTop, { passive: true }); setTop();
   }
+  var wa = $('.wa');
+  if (wa) { var sw = function () { wa.classList.toggle('show', window.scrollY > 420); }; window.addEventListener('scroll', sw, { passive: true }); sw(); }
   var burger = $('.burger'), nav = $('.nav');
   if (burger) {
     burger.addEventListener('click', function () {

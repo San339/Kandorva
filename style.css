@@ -205,7 +205,9 @@ section{position:relative}
 
 /* floating whatsapp */
 .wa{position:fixed;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);z-index:40;display:flex;align-items:center;gap:10px;background:#1fa855;color:#fff;text-decoration:none;font-weight:600;padding:13px 20px 13px 16px;border-radius:999px;box-shadow:0 12px 28px -10px rgba(0,0,0,.55);transition:transform .25s}
-.wa:hover{transform:translateY(-3px)}
+.wa{opacity:0;visibility:hidden;transform:translateY(14px)}
+.wa.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s,visibility .3s}
+.wa.show:hover{transform:translateY(-3px)}
 .wa svg{width:24px;height:24px;fill:#fff}
 @media (max-width:560px){.wa span{display:none}.wa{padding:14px}}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:var(--bone);padding:14px 22px;border-radius:10px;z-index:90;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center}

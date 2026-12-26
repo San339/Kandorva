@@ -290,14 +290,14 @@
     if (has(/^(hi|hello|hey|ayubowan|vanakkam|good (morning|afternoon|evening))\b/)) { say('Ayubowan! Where would you like to go?'); return chips(MENU); }
     if (has(/\b(thanks?|thank you|great|perfect|ok|okay|cool)\b/)) { say('You’re welcome. Enjoy planning, and message us when you are ready.'); return next(); }
     if (has(/\b(tours?|packages?|trip|plan|itinerary)\b/)) return askDays();
-    if (has(/\b(are you|bot|robot|ai|real)\b/)) { say('I’m Kandorva’s automatic guide, not a person. For anything I can’t answer, our team is on WhatsApp.'); return next(); }
+    if (has(/\b(are you|bot|robot|ai|real)\b/)) { say('I’m the automatic guide for Kandorva’s chauffeur tours, not a person. For anything I can’t answer, our team is on WhatsApp.'); return next(); }
     unknown(raw);
   }
 
   /* ---------- panel ---------- */
   function build() {
     root = el('section', 'kg'); root.id = 'trip-guide'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Kandorva trip guide');
-    root.innerHTML = '<header class="kg-head"><div><h2>Trip guide</h2><p class="sub">Quick, automatic answers about Sri Lanka</p></div><p class="at" aria-hidden="true"></p>' +
+    root.innerHTML = '<header class="kg-head"><div><h2>Trip guide</h2><p class="sub">Quick, automatic answers for your chauffeur tour</p></div><p class="at" aria-hidden="true"></p>' +
       '<svg class="kg-map" viewBox="' + VB + '" aria-hidden="true"><path class="l" d="' + OUT + '"/>' + KEYS.map(function (k) { return '<circle class="d" data-k="' + k + '" cx="' + XY[k][0] + '" cy="' + XY[k][1] + '" r="5"/>'; }).join('') + '<circle class="me" r="15" style="opacity:0"/></svg>' +
       '<button class="kg-x" type="button" aria-label="Close trip guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>' +
       '<div class="kg-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>' +
@@ -309,7 +309,7 @@
     root.querySelector('.kg-x').addEventListener('click', close);
     root.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     root.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ''; user(v); turn(function () { answer(v); }); });
-    say('Ayubowan! I can give you a short idea of the famous places, the best months to go, and which tour fits.', 'Pick one, or type a question.');
+    say('Ayubowan! Kandorva runs private chauffeur tours. I can give you a short idea of the famous places, the best months to go, and which tour fits.', 'Pick one, or type a question.');
     chips(MENU); sync();
   }
   var opener;

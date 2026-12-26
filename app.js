@@ -14,8 +14,8 @@
     };
     window.addEventListener('scroll', setTop, { passive: true }); setTop();
   }
-  var wa = $('.wa');
-  if (wa) { var sw = function () { wa.classList.toggle('show', window.scrollY > 420); }; window.addEventListener('scroll', sw, { passive: true }); sw(); }
+  var wa = $('.wa'), tg = $('.tg');
+  if (wa) { var sw = function () { var o = window.scrollY > 420; wa.classList.toggle('show', o); if (tg) tg.classList.toggle('show', o); }; window.addEventListener('scroll', sw, { passive: true }); sw(); }
   var burger = $('.burger'), nav = $('.nav');
   if (burger) {
     burger.addEventListener('click', function () {
@@ -25,6 +25,24 @@
     });
     $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
   }
+
+  /* trip guide: its code and styles load only when someone asks for it */
+  var guide, me = $('script[src*="app.js"]'), ver = me ? (me.getAttribute('src').split('?')[1] || '') : '';
+  var loadGuide = function () {
+    if (!guide) guide = Promise.all([['link', 'href', 'guide.css'], ['script', 'src', 'guide.js']].map(function (x) {
+      return new Promise(function (ok, no) {
+        var n = document.createElement(x[0]); if (x[0] === 'link') n.rel = 'stylesheet';
+        n.onload = ok; n.onerror = no; n[x[1]] = x[2] + '?' + ver; document.head.appendChild(n);
+      });
+    })).catch(function (e) { guide = null; throw e; });
+    return guide;
+  };
+  $$('[data-guide]').forEach(function (b) {
+    b.addEventListener('pointerenter', function () { loadGuide().catch(function () {}); }, { once: true });
+    b.addEventListener('click', function () {
+      loadGuide().then(function () { window.KandorvaGuide.open(b); }, function () { window.location.href = 'contact.html'; });
+    });
+  });
 
   /* route map: a car follows the scroll through the stops */
   var map = $('.map');
